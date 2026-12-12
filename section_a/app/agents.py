@@ -156,10 +156,13 @@ class Orchestrator:
         if not tri:
             return self.abstain(notes, tracer, "triage step returned no usable result", category)
 
-        if tri.get("answerable") is False and not order_ids and not customer_id:
+        # Abstain only for questions outside support topics; a support request without an ID gets a
+        # clarifying question instead. With an ID and a known category the case can proceed even if the
+        # model thought the message unclear (small models over-ask).
+        if tri.get("answerable") is False and not order_ids and not customer_id and category == "other":
             return self.abstain(notes, tracer, tri.get("abstain_reason") or "the answer is not in our records",
                                 category)
-        if tri.get("clear") is False or (not order_ids and not customer_id):
+        if (not order_ids and not customer_id) or (tri.get("clear") is False and category == "other"):
             q = tri.get("clarifying_question") or "Could you share your order ID and tell us what went wrong?"
             return self.finish(notes, tracer, "needs_clarification", category, reply=q)
 
@@ -170,7 +173,10 @@ class Orchestrator:
             if self._critical_failure(notes):
                 return self.abstain(notes, tracer, self._critical_failure(notes), category)
             found_orders = [r["result"] for r in notes.results("order_get") if "error" not in r["result"]]
-            missing = [o for o in order_ids if o.upper() not in {f["order_id"].upper() for f in found_orders}]
+            looked_up = {str(r["args"].get("order_id", "")).strip().upper() for r in notes.results("order_get")}
+            found_ids = {f["order_id"].upper() for f in found_orders}
+            # only an order that was looked up and not found counts as missing
+            missing = [o for o in order_ids if o.upper() in looked_up and o.upper() not in found_ids]
             if missing:
                 return self.abstain(notes, tracer, f"order {', '.join(missing)} was not found in our records", category)
             if customer_id and any("error" in r["result"] for r in notes.results("customer_get")) and not found_orders:

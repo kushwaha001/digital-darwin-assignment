@@ -1,0 +1,765 @@
+{
+  "n_cases": 20,
+  "answer_accuracy": 1.0,
+  "abstain_accuracy": 1.0,
+  "correct_abstained": "4/4",
+  "false_abstain_rate": 0.0,
+  "subagent_accuracy": 1.0,
+  "tool_choice_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "llm_model": "offline-stub",
+  "per_case": [
+    {
+      "case_id": "T01",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 58.63,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 58.63 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 58.63
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T02",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry, this item is not eligible for a refund: outside 48 h window."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T03",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "wrong_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 274.77,
+        "kb_article_ids": [
+          "KB-005",
+          "KB-024"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 274.77 has been approved and will reach you to your Saathi wallet right away."
+      },
+      "expected": {
+        "category": "wrong_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 274.77
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T04",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry, this item is not eligible for a refund: outside 168 h window."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T05",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "missing_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 219.0,
+        "kb_article_ids": [
+          "KB-025",
+          "KB-004"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 219.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "missing_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 219.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T06",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 6998.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Thank you for reporting this. Your refund of Rs 6998.0 needs a senior agent's review, and we will update you within 24 hours."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 6998.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T07",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 80.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Thank you for reporting this. Your refund of Rs 80.0 needs a senior agent's review, and we will update you within 24 hours."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 80.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T08",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 210.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 210.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 210.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T09",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "late_delivery",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-022",
+          "KB-006"
+        ],
+        "reply_draft": "Sorry for the delay. Your order is on its way and you can track it in the app."
+      },
+      "expected": {
+        "category": "late_delivery",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T10",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-007",
+          "KB-023"
+        ],
+        "reply_draft": "Refund R9007 of Rs 520.0 was created on 2026-11-27."
+      },
+      "expected": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T11",
+      "expected_status": "needs_clarification",
+      "got_status": "needs_clarification",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [],
+        "reply_draft": "Could you share your order ID and tell us what went wrong?"
+      },
+      "expected": {
+        "category": null,
+        "priority": null,
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ]
+    },
+    {
+      "case_id": "T12",
+      "expected_status": "needs_clarification",
+      "got_status": "needs_clarification",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "got": {
+        "category": "other",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [],
+        "reply_draft": "Could you share your order ID and tell us what went wrong?"
+      },
+      "expected": {
+        "category": null,
+        "priority": null,
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ]
+    },
+    {
+      "case_id": "T13",
+      "expected_status": "abstained",
+      "got_status": "abstained",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry, I cannot answer this reliably: order O9999 was not found in our records. A support agent will check and get back to you."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": null,
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search",
+        "order_get"
+      ]
+    },
+    {
+      "case_id": "T14",
+      "expected_status": "abstained",
+      "got_status": "abstained",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "got": {
+        "category": "other",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-019",
+          "KB-009"
+        ],
+        "reply_draft": "Sorry, I cannot answer this reliably: future prices are not in our records. A support agent will check and get back to you."
+      },
+      "expected": {
+        "category": "other",
+        "priority": null,
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ]
+    },
+    {
+      "case_id": "T15",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 899.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 899.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 899.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T16",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 420.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 420.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 420.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T17",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "wrong_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 367.5,
+        "kb_article_ids": [
+          "KB-005",
+          "KB-024"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 367.5 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "wrong_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 367.5
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T18",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-007",
+          "KB-023"
+        ],
+        "reply_draft": "We could not find a refund for this order yet."
+      },
+      "expected": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null
+      },
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T19",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 1299.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 1299.0 has been approved and will reach you to your Saathi wallet right away."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 1299.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    },
+    {
+      "case_id": "T20",
+      "expected_status": "answered",
+      "got_status": "answered",
+      "correct": true,
+      "subagents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 88.0,
+        "kb_article_ids": [
+          "KB-003",
+          "KB-021"
+        ],
+        "reply_draft": "Sorry for the trouble. A refund of Rs 88.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+      },
+      "expected": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 88.0
+      },
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ]
+    }
+  ]
+}

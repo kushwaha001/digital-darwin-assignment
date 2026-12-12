@@ -1,0 +1,236 @@
+{
+  "n": 200,
+  "valid_json": 1.0,
+  "field_f1": 0.987,
+  "exact_match": 0.945,
+  "per_field_f1": {
+    "intent": 1.0,
+    "sentiment": 0.995,
+    "order_id": 1.0,
+    "product_name": 0.9124,
+    "city": 1.0,
+    "amount_inr": 1.0
+  },
+  "errors": [
+    {
+      "id": "test-00014",
+      "input": "Hello ji, Order SM2312155, address Dehradun ka hai. Aaj delivery bahut late hai, eggs tray party ke liye chahiye tha. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Main 4 saal se aapka customer hoon. App ka chat bhi try kiya par loading hi hota raha. Main ghar se kaam karta hoon, meeting ke beech mein order kiya tha. Bilkul faltu experience. Updated time batao.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "SM2312155",
+        "product_name": "eggs tray",
+        "city": "Dehradun",
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "SM2312155",
+        "product_name": "eggs tray party",
+        "city": "Dehradun",
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00039",
+      "input": "Namaste, Aapki service usually bahut achhi hai. Order ID SM6419813 hai. Order cancel karo please, dishwash gel do baar order ho gaya galti se. Office se likh raha hoon, email pe reply karna. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. App pe 29 minute dikha raha tha. Ghar pe mehmaan aane wale the isliye ye order kiya tha. Cancel hone pe confirm karna. Thank you ji!",
+      "gold": {
+        "intent": "cancel_order",
+        "sentiment": "positive",
+        "order_id": "SM6419813",
+        "product_name": "dishwash gel",
+        "city": null,
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "cancel_order",
+        "sentiment": "positive",
+        "order_id": "SM6419813",
+        "product_name": null,
+        "city": null,
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00046",
+      "input": "Hello bhaiya, Mera order O93053 Ranchi mein deliver hona tha. Aaj delivery bahut late hai, Kissan jam party ke liye chahiye tha. Order 4 tareekh ko kiya tha. App pe 35 minute dikha raha tha. Mummy is hafte hamare saath hain aur unko ye subah chahiye tha. Bilkul faltu experience. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Office se likh raha hoon, email pe reply karna. Main har weekend isi store se order karta hoon. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. App ka chat bhi try kiya par loading hi hota raha. Kab tak aayega bata do.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "O93053",
+        "product_name": "Kissan jam",
+        "city": "Ranchi",
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "O93053",
+        "product_name": "Kissan jam party",
+        "city": "Ranchi",
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00072",
+      "input": "Arre, Main Bengaluru se hoon, order number ORD-2026-48426 hai. Aaj delivery bahut late hai, Kissan jam party ke liye chahiye tha. Main 4 saal se aapka customer hoon. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Ghar pe mehmaan aane wale the isliye ye order kiya tha. Check kar lena. Kab tak aayega bata do.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": "ORD-2026-48426",
+        "product_name": "Kissan jam",
+        "city": "Bengaluru",
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": "ORD-2026-48426",
+        "product_name": "Kissan jam party",
+        "city": "Bengaluru",
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00076",
+      "input": "Hello bhaiya, Order ORD-2025-31925, address Vadodara ka hai. pressure cooker 5L ka dabba pichka hua tha aur andar se damage hai. Maine Rs 2250 pay kiye the. Order 11 tareekh ko kiya tha. Baaki saare items theek the. Photo chahiye toh bhej sakta hoon. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. Maine 6 packet mangwaye the. Mummy is hafte hamare saath hain aur unko ye subah chahiye tha. Bacche dopahar se iska wait kar rahe the. Office se likh raha hoon, email pe reply karna. Rider ke liye note daala tha ki aane se pehle call kare. Checkout pe normal delivery select ki thi. Bilkul faltu experience. Replacement chahiye.",
+      "gold": {
+        "intent": "damaged_item",
+        "sentiment": "negative",
+        "order_id": "ORD-2025-31925",
+        "product_name": "pressure cooker 5L",
+        "city": "Vadodara",
+        "amount_inr": 2250
+      },
+      "pred": {
+        "intent": "damaged_item",
+        "sentiment": "negative",
+        "order_id": "ORD-2025-31925",
+        "product_name": "pressure cooker 5L ka dabba",
+        "city": "Vadodara",
+        "amount_inr": 2250
+      }
+    },
+    {
+      "id": "test-00083",
+      "input": "Hello ji, Order ID OD23908 hai. Refund ka status kya hai? Ek hafta ho gaya. Order 4 tareekh ko kiya tha. Ghar pe hum 4 log hain. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. Ghar pe mehmaan aane wale the isliye ye order kiya tha. Checkout pe normal delivery select ki thi. Pichli baar jaldi help ki thi, thanks! App ka chat bhi try kiya par loading hi hota raha. Bacche dopahar se iska wait kar rahe the. Rider ke liye note daala tha ki aane se pehle call kare. Main ghar se kaam karta hoon, meeting ke beech mein order kiya tha. Update do please.",
+      "gold": {
+        "intent": "refund_status",
+        "sentiment": "positive",
+        "order_id": "OD23908",
+        "product_name": null,
+        "city": null,
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "refund_status",
+        "sentiment": "neutral",
+        "order_id": "OD23908",
+        "product_name": null,
+        "city": null,
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00096",
+      "input": "Aaj delivery bahut late hai, corn flakes party ke liye chahiye tha. Order 9 tareekh ko kiya tha. Main 3 saal se aapka customer hoon. Office se likh raha hoon, email pe reply karna. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Details neeche hai. Mummy is hafte hamare saath hain aur unko ye subah chahiye tha. Likhne se pehle app mein order details dobara check kiye. Updated time batao.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": null,
+        "product_name": "corn flakes",
+        "city": null,
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": null,
+        "product_name": "corn flakes party",
+        "city": null,
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00147",
+      "input": "Hi, Order OD15548 ke baare mein. Aaj delivery bahut late hai, peanut butter party ke liye chahiye tha. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Maine 5 packet mangwaye the. Recent order ke baare mein likh raha hoon. App ka chat bhi try kiya par loading hi hota raha. Kab tak aayega bata do.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": "OD15548",
+        "product_name": "peanut butter",
+        "city": null,
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "neutral",
+        "order_id": "OD15548",
+        "product_name": "peanut butter party",
+        "city": null,
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00165",
+      "input": "Hello ji, Main Surat se hoon, order number ORD-2026-45071 hai. Aaj delivery bahut late hai, corn flakes party ke liye chahiye tha. Maine ₹4,896 pay kiye the. Order 26 tareekh ko kiya tha. Ghar pe hum 2 log hain. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. Bacche dopahar se iska wait kar rahe the. Main har weekend isi store se order karta hoon. Bahut gussa aa raha hai. Mummy is hafte hamare saath hain aur unko ye subah chahiye tha. Kab tak aayega bata do.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "ORD-2026-45071",
+        "product_name": "corn flakes",
+        "city": "Surat",
+        "amount_inr": 4896
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "ORD-2026-45071",
+        "product_name": "corn flakes party",
+        "city": "Surat",
+        "amount_inr": 4896
+      }
+    },
+    {
+      "id": "test-00166",
+      "input": "Hi, Order ID O38148 hai. Aaj delivery bahut late hai, phenyl 1L party ke liye chahiye tha. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Maine 5 packet mangwaye the. App ka chat bhi try kiya par loading hi hota raha. Mummy is hafte hamare saath hain aur unko ye subah chahiye tha. Bilkul faltu experience. Ghar pe mehmaan aane wale the isliye ye order kiya tha. Delivery wale ne ek baar call kiya tha par awaaz clear nahi thi. Kab tak aayega bata do.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "O38148",
+        "product_name": "phenyl 1L",
+        "city": null,
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "O38148",
+        "product_name": "phenyl 1L party",
+        "city": null,
+        "amount_inr": null
+      }
+    },
+    {
+      "id": "test-00184",
+      "input": "Hi, Main Pune se hoon, order number ZP63C5915 hai. Aaj delivery bahut late hai, peanut butter party ke liye chahiye tha. Order 25 tareekh ko kiya tha. Shaam 6 se 8 ka slot liya tha. Bilkul faltu experience. Likhne se pehle app mein order details dobara check kiye. Ghar pe mehmaan aane wale the isliye ye order kiya tha. Main ghar se kaam karta hoon, meeting ke beech mein order kiya tha. Society ke guard ne bola koi parcel le ke nahi aaya gate pe. Updated time batao.",
+      "gold": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "ZP63C5915",
+        "product_name": "peanut butter",
+        "city": "Pune",
+        "amount_inr": null
+      },
+      "pred": {
+        "intent": "late_delivery",
+        "sentiment": "negative",
+        "order_id": "ZP63C5915",
+        "product_name": "peanut butter party",
+        "city": "Pune",
+        "amount_inr": null
+      }
+    }
+  ]
+}

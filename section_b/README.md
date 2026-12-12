@@ -91,21 +91,24 @@ thinking turned off, greedy decoding and at most 128 new tokens, on the same 200
 
 ## Results
 
-Measured on the 200 test rows in a free Colab T4 session on 12 December 2026.
+Measured on the 200 test rows in a free Colab T4 session on 12 December 2026. The third row loads the
+adapter back from Hugging Face with `predict.py --model-dir kanishk001/qwen3-1.7b-hinglish-complaint-lora`,
+exactly as a grader would, and gives the same numbers.
 
 | Model | Valid JSON | Field F1 (micro) | Exact match |
 |---|---|---|---|
 | Qwen3-1.7B base (no fine-tuning) | 99.5% | 0.805 | 38.0% |
 | Qwen3-1.7B + LoRA | 100.0% | 0.987 | 94.5% |
+| Same adapter, loaded from Hugging Face | 100.0% | 0.987 | 94.5% |
 
 | Field | Base F1 | Fine-tuned F1 |
 |---|---|---|
 | intent | 0.777 | 1.000 |
 | sentiment | 0.675 | 0.995 |
 | order_id | 0.984 | 1.000 |
-| product_name | 0.811 | see results/report.md |
-| city | 0.922 | see results/report.md |
-| amount_inr | 0.579 | see results/report.md |
+| product_name | 0.811 | 0.912 |
+| city | 0.922 | 1.000 |
+| amount_inr | 0.579 | 1.000 |
 
 The base model already writes valid JSON almost every time. Its weak points are the label sets and the
 amount. It invents intents outside the list (for example "replacement"), calls many complaints neutral,

@@ -17,4 +17,4 @@ run:
 
 # plumbing check without any LLM (scripted stand-in, not a real model)
 smoke:
-	LLM_MODEL=offline-stub $(PY) eval/evaluate.py --out out_smoke
+	LLM_MODEL=offline-stub $(PY) eval/evaluate.py --out out_smoke --results-file eval/results_offline_stub.json

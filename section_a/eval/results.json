@@ -1,13 +1,13 @@
 {
   "n_cases": 20,
-  "answer_accuracy": 1.0,
+  "answer_accuracy": 0.95,
   "abstain_accuracy": 1.0,
   "correct_abstained": "4/4",
   "false_abstain_rate": 0.0,
-  "subagent_accuracy": 1.0,
-  "tool_choice_accuracy": 1.0,
-  "citation_accuracy": 1.0,
-  "llm_model": "offline-stub",
+  "subagent_accuracy": 0.95,
+  "tool_choice_accuracy": 0.8,
+  "citation_accuracy": 0.688,
+  "llm_model": "qwen3:8b",
   "per_case": [
     {
       "case_id": "T01",
@@ -26,7 +26,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 58.63 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "Hi, we're sorry to hear about the leaking Amul milk packets. As your order O1601 was delivered, we'll process a refund of ₹58.63 via the original payment method. Please check your bank statement for confirmation. If you need further assistance, feel free to reach out. Have a great day!"
       },
       "expected": {
         "category": "damaged_item",
@@ -45,8 +45,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -66,7 +65,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Sorry, this item is not eligible for a refund: outside 48 h window."
+        "reply_draft": "आपके आरोग्य के लिए बहुत माफ करें। आपके आदेश O1602 में वस्तु के नुकसान के बारे में शिकायत पाए गए, लेकिन वापसी के लिए 48 घंटे के अंदर आदेश डिलीवरी नहीं हुआ था। इसलिए वापसी नहीं की जा सकती। आपके लिए अधिक जानकारी के लिए कृपया हेल्प आर्टिकल KB-003 और KB-021 देखें।"
       },
       "expected": {
         "category": "damaged_item",
@@ -83,10 +82,8 @@
         "check_refund_eligibility",
         "compute_refund_amount",
         "customer_get",
-        "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -106,7 +103,7 @@
           "KB-005",
           "KB-024"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 274.77 has been approved and will reach you to your Saathi wallet right away."
+        "reply_draft": "We’re sorry for the inconvenience. Since the shampoo was delivered incorrectly, we’ll process a refund of ₹274.77 via instant wallet. Your refund will be credited shortly. For more details, refer to KB-005 and KB-024. Thank you for your understanding."
       },
       "expected": {
         "category": "wrong_item",
@@ -126,6 +123,7 @@
         "escalation_check",
         "kb_search",
         "order_get",
+        "orders_list",
         "refunds_list"
       ]
     },
@@ -146,7 +144,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Sorry, this item is not eligible for a refund: outside 168 h window."
+        "reply_draft": "Your refund is not eligible as the issue is outside the 168-hour window. We recommend checking the help articles KB-003 and KB-021 for more details. If you need further assistance, a senior agent will review your case within 24 hours."
       },
       "expected": {
         "category": "damaged_item",
@@ -163,10 +161,8 @@
         "check_refund_eligibility",
         "compute_refund_amount",
         "customer_get",
-        "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -175,18 +171,15 @@
       "got_status": "answered",
       "correct": true,
       "subagents_ok": true,
-      "tools_ok": true,
-      "citations_ok": true,
+      "tools_ok": false,
+      "citations_ok": false,
       "got": {
         "category": "missing_item",
         "priority": "P2",
         "refund_eligible": true,
         "refund_amount_inr": 219.0,
-        "kb_article_ids": [
-          "KB-025",
-          "KB-004"
-        ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 219.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "kb_article_ids": [],
+        "reply_draft": "We are sorry for the inconvenience caused. Your order O1605 is marked as delivered, but we understand you haven't received anything. Since the refund is eligible, we will process a refund of ₹219 via your original payment method within 5-7 business days. Please check your delivery address again for any possible miscommunication."
       },
       "expected": {
         "category": "missing_item",
@@ -204,9 +197,7 @@
         "compute_refund_amount",
         "customer_get",
         "escalation_check",
-        "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -226,7 +217,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Thank you for reporting this. Your refund of Rs 6998.0 needs a senior agent's review, and we will update you within 24 hours."
+        "reply_draft": "Your refund of ₹6998 will be processed instantly to your wallet. Since your order O1606 was delivered with damaged items, a senior agent will review your case within 24 hours. Please refer to KB-003 and KB-021 for more details."
       },
       "expected": {
         "category": "damaged_item",
@@ -245,8 +236,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -266,7 +256,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Thank you for reporting this. Your refund of Rs 80.0 needs a senior agent's review, and we will update you within 24 hours."
+        "reply_draft": "आपकी आदेश संख्या O1607 के दही के दोनों पैकेट फटे थे, जिसके लिए हम खेद करते हैं। आपको 80 रुपये का रिफंड लौटाया जाएगा जमा राशि के माध्यम से। एक सीनियर एजेंट द्वारा 24 घंटे के भीतर जांच की जाएगी।"
       },
       "expected": {
         "category": "damaged_item",
@@ -286,7 +276,7 @@
         "escalation_check",
         "kb_search",
         "order_get",
-        "refunds_list"
+        "orders_list"
       ]
     },
     {
@@ -303,10 +293,10 @@
         "refund_eligible": true,
         "refund_amount_inr": 210.0,
         "kb_article_ids": [
-          "KB-003",
-          "KB-021"
+          "KB-021",
+          "KB-003"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 210.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "We're sorry to hear about the spoiled chicken in your order O1608. As the item was delivered in a spoiled condition, we will process a refund of ₹210 via your original payment method. Please check your order status for further updates."
       },
       "expected": {
         "category": "damaged_item",
@@ -325,8 +315,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -335,18 +324,15 @@
       "got_status": "answered",
       "correct": true,
       "subagents_ok": true,
-      "tools_ok": true,
-      "citations_ok": true,
+      "tools_ok": false,
+      "citations_ok": false,
       "got": {
         "category": "late_delivery",
         "priority": "P3",
         "refund_eligible": false,
         "refund_amount_inr": null,
-        "kb_article_ids": [
-          "KB-022",
-          "KB-006"
-        ],
-        "reply_draft": "Sorry for the delay. Your order is on its way and you can track it in the app."
+        "kb_article_ids": [],
+        "reply_draft": "We apologize for the delay in your order O1609. It is currently in transit and we are working to ensure it reaches you as soon as possible. Unfortunately, we are not able to process a refund at this time. Please check your tracking details for further updates. Thank you for your patience."
       },
       "expected": {
         "category": "late_delivery",
@@ -359,10 +345,7 @@
         "triage_agent"
       ],
       "tools_called": [
-        "customer_get",
-        "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -371,18 +354,15 @@
       "got_status": "answered",
       "correct": true,
       "subagents_ok": true,
-      "tools_ok": true,
-      "citations_ok": true,
+      "tools_ok": false,
+      "citations_ok": false,
       "got": {
         "category": "refund_status",
         "priority": "P3",
         "refund_eligible": false,
         "refund_amount_inr": null,
-        "kb_article_ids": [
-          "KB-007",
-          "KB-023"
-        ],
-        "reply_draft": "Refund R9007 of Rs 520.0 was created on 2026-11-27."
+        "kb_article_ids": [],
+        "reply_draft": "Your order O1610 has been delivered, and since there are no refunds found, we are unable to process a refund. Please check the order details for any applicable return policy. If you need further assistance, feel free to contact us."
       },
       "expected": {
         "category": "refund_status",
@@ -396,9 +376,7 @@
       ],
       "tools_called": [
         "customer_get",
-        "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -415,7 +393,7 @@
         "refund_eligible": false,
         "refund_amount_inr": null,
         "kb_article_ids": [],
-        "reply_draft": "Could you share your order ID and tell us what went wrong?"
+        "reply_draft": "Kripya apne order ID aur item ka naam bhejiye."
       },
       "expected": {
         "category": null,
@@ -439,12 +417,12 @@
       "tools_ok": true,
       "citations_ok": null,
       "got": {
-        "category": "other",
+        "category": "refund_status",
         "priority": "P3",
         "refund_eligible": false,
         "refund_amount_inr": null,
         "kb_article_ids": [],
-        "reply_draft": "Could you share your order ID and tell us what went wrong?"
+        "reply_draft": "Could you please provide your order ID and the reason for the refund request?"
       },
       "expected": {
         "category": null,
@@ -455,9 +433,7 @@
       "agents_called": [
         "triage_agent"
       ],
-      "tools_called": [
-        "kb_search"
-      ]
+      "tools_called": []
     },
     {
       "case_id": "T13",
@@ -473,8 +449,8 @@
         "refund_eligible": false,
         "refund_amount_inr": null,
         "kb_article_ids": [
-          "KB-003",
-          "KB-021"
+          "KB-021",
+          "KB-003"
         ],
         "reply_draft": "Sorry, I cannot answer this reliably: order O9999 was not found in our records. A support agent will check and get back to you."
       },
@@ -506,11 +482,8 @@
         "priority": "P3",
         "refund_eligible": false,
         "refund_amount_inr": null,
-        "kb_article_ids": [
-          "KB-019",
-          "KB-009"
-        ],
-        "reply_draft": "Sorry, I cannot answer this reliably: future prices are not in our records. A support agent will check and get back to you."
+        "kb_article_ids": [],
+        "reply_draft": "Sorry, I cannot answer this reliably: The question is about future pricing and stock-up advice, which cannot be answered from order records or help articles.. A support agent will check and get back to you."
       },
       "expected": {
         "category": "other",
@@ -521,9 +494,7 @@
       "agents_called": [
         "triage_agent"
       ],
-      "tools_called": [
-        "kb_search"
-      ]
+      "tools_called": []
     },
     {
       "case_id": "T15",
@@ -542,7 +513,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 899.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "We are sorry to hear about the damaged non-stick tawa from your order O1615. Since the item is damaged, you are eligible for a refund of ₹899 via original payment. Please provide your payment details so we can process the refund. Thank you for your understanding."
       },
       "expected": {
         "category": "damaged_item",
@@ -562,6 +533,7 @@
         "escalation_check",
         "kb_search",
         "order_get",
+        "orders_list",
         "refunds_list"
       ]
     },
@@ -569,20 +541,20 @@
       "case_id": "T16",
       "expected_status": "answered",
       "got_status": "answered",
-      "correct": true,
-      "subagents_ok": true,
-      "tools_ok": true,
-      "citations_ok": true,
+      "correct": false,
+      "subagents_ok": false,
+      "tools_ok": false,
+      "citations_ok": false,
       "got": {
-        "category": "damaged_item",
-        "priority": "P2",
-        "refund_eligible": true,
-        "refund_amount_inr": 420.0,
+        "category": "late_delivery",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
         "kb_article_ids": [
-          "KB-003",
-          "KB-021"
+          "KB-007",
+          "KB-023"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 420.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "We apologize for the inconvenience caused. Unfortunately, we cannot process a refund as the order was marked as delivered, and we do not have any records of late delivery or damage. Please refer to KB-007 and KB-023 for more information."
       },
       "expected": {
         "category": "damaged_item",
@@ -592,17 +564,12 @@
       },
       "agents_called": [
         "account_agent",
-        "policy_agent",
         "triage_agent"
       ],
       "tools_called": [
-        "check_refund_eligibility",
-        "compute_refund_amount",
         "customer_get",
-        "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -622,7 +589,7 @@
           "KB-005",
           "KB-024"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 367.5 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "आपकी आवेदन संख्या O1617 के लिए वापसी के लिए ₹367.5 तय किए गए हैं। वापसी का धन आपके मूल भुगतान तरीके में किया जाएगा। कृपया अपना आवेदन और आइटम के फोटो भेजें ताकि प्रक्रिया तेज हो सके।"
       },
       "expected": {
         "category": "wrong_item",
@@ -641,8 +608,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -652,17 +618,14 @@
       "correct": true,
       "subagents_ok": true,
       "tools_ok": true,
-      "citations_ok": true,
+      "citations_ok": false,
       "got": {
         "category": "refund_status",
         "priority": "P3",
         "refund_eligible": false,
         "refund_amount_inr": null,
-        "kb_article_ids": [
-          "KB-007",
-          "KB-023"
-        ],
-        "reply_draft": "We could not find a refund for this order yet."
+        "kb_article_ids": [],
+        "reply_draft": "Your refund for order O1618 is not eligible. Please check the order details for any issues. If you need further assistance, a senior agent will review your case within 24 hours."
       },
       "expected": {
         "category": "refund_status",
@@ -675,9 +638,6 @@
         "triage_agent"
       ],
       "tools_called": [
-        "customer_get",
-        "kb_search",
-        "order_get",
         "refunds_list"
       ]
     },
@@ -698,7 +658,7 @@
           "KB-003",
           "KB-021"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 1299.0 has been approved and will reach you to your Saathi wallet right away."
+        "reply_draft": "Your refund of ₹1299 is eligible and will be processed instantly to your wallet. No further action is required. For more details, refer to KB-003 and KB-021."
       },
       "expected": {
         "category": "damaged_item",
@@ -717,8 +677,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     },
     {
@@ -735,10 +694,10 @@
         "refund_eligible": true,
         "refund_amount_inr": 88.0,
         "kb_article_ids": [
-          "KB-003",
-          "KB-021"
+          "KB-021",
+          "KB-003"
         ],
-        "reply_draft": "Sorry for the trouble. A refund of Rs 88.0 has been approved and will reach you to your original payment method in 5 to 7 working days."
+        "reply_draft": "We are sorry to hear about the damaged eggs. As per our policy, we will refund ₹88 for the broken tray via your original payment method. Please check your order status for further details. If you have any more questions, feel free to ask."
       },
       "expected": {
         "category": "damaged_item",
@@ -757,8 +716,7 @@
         "customer_get",
         "escalation_check",
         "kb_search",
-        "order_get",
-        "refunds_list"
+        "order_get"
       ]
     }
   ]

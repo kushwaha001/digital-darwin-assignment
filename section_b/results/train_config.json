@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "data": "/content/repo/section_b/data",
+  "out": "outputs/qwen3-1.7b-lora",
+  "results": "/content/repo/section_b/results",
+  "qlora": false,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "batch": 8,
+  "grad_accum": 2,
+  "max_len": 512,
+  "r": 16,
+  "alpha": 32,
+  "seed": 42,
+  "max_steps": -1
+}

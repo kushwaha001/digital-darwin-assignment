@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--cases", default=str(ROOT / "data" / "test_cases.jsonl"))
     ap.add_argument("--out", default=str(ROOT / "out_eval"))
     ap.add_argument("--skip-run", action="store_true", help="score an existing run only")
+    ap.add_argument("--results-file", default=str(ROOT / "eval" / "results.json"))
     a = ap.parse_args()
     cases = load_jsonl(Path(a.cases))
     out = Path(a.out)
@@ -127,7 +128,7 @@ def main():
         subprocess.run([sys.executable, "-m", "app.run", "--input", str(inp), "--output", str(out)],
                        cwd=ROOT, check=True)
     res = score(cases, load_jsonl(out / "results.jsonl"), out)
-    dest = ROOT / "eval" / "results.json"
+    dest = Path(a.results_file)
     dest.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "per_case"}, indent=2))
     for pc in res["per_case"]:

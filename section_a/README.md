@@ -37,22 +37,45 @@ and one trace per case in `out/traces/<case_id>.jsonl`.
 ```bash
 make test     # 11 unit tests for the refund rules (no LLM needed)
 make eval     # runs the 20 test cases with the configured LLM and writes eval/results.json
-make smoke    # same pipeline with a scripted offline stand-in instead of an LLM (plumbing check only)
+make smoke    # scripted offline stand-in instead of an LLM, writes eval/results_offline_stub.json (plumbing only)
 make data     # rebuilds data/saathi.db, data/kb/ and the test cases (fixed seed)
 ```
 
-`eval/results.json` in this ZIP was produced by `make smoke`, so its `llm_model` field says
-`offline-stub`. That run only proves that servers, hand-offs, retries, traces and scoring work end to end.
-The stand-in is keyword rules, not a model. Accuracy with a real model must be measured with `make eval`
-and the numbers below are filled in from that run.
+## Results
 
-| Metric | offline-stub (plumbing) | real LLM (`LLM_MODEL=...`) |
+`eval/results.json` is a real run of `make eval` with **qwen3:8b** served by Ollama on a free Colab T4
+(12 December 2026, `LLM_REASONING_EFFORT=none`, Ollama context 16,384). The per-case answers are in
+`eval/results_qwen3_8b.jsonl` and the traces in `eval/traces_qwen3_8b/`. `eval/results_offline_stub.json`
+is the same pipeline run with the scripted stand-in (`make smoke`); it only shows that the plumbing and
+scoring work and says nothing about model quality.
+
+| Metric | qwen3:8b (real LLM) | offline stub (plumbing only) |
 |---|---|---|
-| answer accuracy | 1.00 | to be filled from `make eval` |
-| correct abstained / clarification | 4/4 | |
-| sub-agent accuracy | 1.00 | |
-| tool-choice accuracy | 1.00 | |
-| citation accuracy | 1.00 | |
+| answer accuracy | 0.95 (19/20) | 1.00 |
+| correct abstained / clarification | 4/4, no false abstentions | 4/4 |
+| sub-agent accuracy | 0.95 | 1.00 |
+| tool-choice accuracy | 0.80 | 1.00 |
+| citation accuracy | 0.688 (11/16 answered cases) | 1.00 |
+
+Where the policy agent ran, every refund amount, eligibility decision and escalation matched the expected
+value, because those values come from tool results. The misses are about tool use:
+
+- T16 ("Surmai fish ... smelled bad") was classified as late delivery, so the policy agent never ran.
+  This is the one wrong answer.
+- In T05, T09 and T10 the triage agent answered without calling `kb_search`, so the reply has no
+  help-article citation. In T10 the account agent also skipped `refunds_list`, so the refund ID is not cited.
+- In T18 the account agent looked the customer up through `refunds_list` and never called `order_get`,
+  so `orders:O1618` is missing from the citations although the answer is right.
+
+Two earlier real runs exposed faults in my code, which were fixed before the run above. In the first,
+the model wrote `as_of` with a comma (`2026-12-01T10,00:00`) and the refund tools rejected it; each
+rejected call was retried three times and then treated as an outage, so those cases abstained. Now the
+case's `as_of` is always passed to tools that take it, and a rejected call goes back to the agent as an
+error result. The second run scored 0.75. It showed the orchestrator obeying the model's "unclear" flag
+even when the message had an order ID and a clear issue, abstaining on "I want a refund" instead of
+asking for the order, and reporting an order as not found when the account agent had simply not looked
+it up. These rules were tightened in `app/agents.py`. Making triage always search the help articles is
+the next change for the remaining misses.
 
 ## Layout
 
@@ -116,8 +139,10 @@ and the triage summary. Every sub-agent gets a compact view of these notes with 
 
 ## Errors and limits
 
-Every tool call is retried twice (3 attempts, 20 s timeout each). A failure after that is logged as an
-`error` event and, for `crm_db` or `refund_policy`, the case ends as `abstained` with the reason. A KB
+Every tool call is retried twice on a timeout or transport error (3 attempts, 20 s each). A failure after
+that is logged as an `error` event and, for `crm_db` or `refund_policy`, the case ends as `abstained`
+with the reason. A call the server rejects (bad arguments) is not retried; the error goes back to the
+agent as the tool result so it can correct the call. A KB
 failure does not stop the case. Any exception inside a case is caught in `app/run.py`, written to the trace,
 and the case is returned as `abstained`. The LLM client stops at 10 calls per case (normal cases use 9).
 `FAULT_INJECT_TOOL=<tool>` (optionally `FAULT_INJECT_TIMES=1`) forces failures for testing.
