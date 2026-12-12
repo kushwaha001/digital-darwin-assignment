@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+out/
+out_eval/
+out_smoke/
+section_b/outputs/
+.pytest_cache/

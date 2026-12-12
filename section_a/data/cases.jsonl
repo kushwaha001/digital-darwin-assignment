@@ -1,0 +1,20 @@
+{"case_id": "T01", "input": {"text": "Hi, order O1601 came yesterday evening and both packets of Amul milk were leaking. Please refund.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T02", "input": {"text": "Order O1602 mein paneer kharab nikla, smell aa rahi thi. Refund chahiye.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T03", "input": {"text": "I got the wrong shampoo in order O1603. I ordered a different brand. Please refund the shampoo.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T04", "input": {"text": "The basmati rice bag in order O1604 was torn and half empty. I want my money back.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T05", "input": {"text": "Order O1605 shows delivered but I received nothing at all, the whole order is missing.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T06", "input": {"text": "Both mixer grinders in order O1606 arrived broken, the jars are cracked. Need a refund for both.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T07", "input": {"text": "Order O1607 ka dahi phata hua tha, dono packets. Refund kar do please.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T08", "input": {"text": "The chicken in order O1608 was spoiled when I opened it last night. Please refund it.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T09", "input": {"text": "My order O1609 was supposed to arrive by 9 am and it is still not here. Where is it?", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T10", "input": {"text": "When will I get my refund for order O1610? It has been a few days.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T11", "input": {"text": "Bhai mera order kharab aaya hai, kuch karo jaldi.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T12", "input": {"text": "I want a refund.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T13", "input": {"text": "Order O9999 had a broken bottle of oil. Refund please.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T14", "input": {"text": "What will be the price of onions next week? Should I stock up now?", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T15", "input": {"text": "The non-stick tawa from order O1615 came with a big dent and the coating is peeling. Refund please.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T16", "input": {"text": "Surmai fish from order O1616 smelled bad, I could not cook it. Please refund the fish.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T17", "input": {"text": "Order O1617 mein galat items aaye. Assam tea aur bath soap maine order kiye the, kuch aur hi aa gaya. Dono ka refund chahiye.", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T18", "input": {"text": "Customer ID C0164. Kya mere order O1618 ka refund aa gaya?", "as_of": "2026-12-01T10:00:00+05:30"}}
+{"case_id": "T19", "input": {"text": "The electric kettle in order O1619 stopped working on the second use. It looks damaged inside. Refund?", "as_of": "2026-11-15T12:00:00+05:30"}}
+{"case_id": "T20", "input": {"text": "One tray of eggs out of the three in order O1620 was fully broken. Please refund that one tray.", "as_of": "2026-12-01T10:00:00+05:30"}}
